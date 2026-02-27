@@ -5,18 +5,15 @@ metadata:
   labels:
     app: resource-demo
 spec:
-  containers:  
+  containers:
   - name: app
     image: nginx:latest
     ports:
     - containerPort: 80
     resources:
-      requests: 
-        memory: "128Mi"  # 128 megabytes
-        cpu: "250m"      # 250 milicores (0.25 CPU)
-      limits:
+      requests:          # Minimum guaranteed resources
+        memory: "128Mi"  # 128 Megabytes
+        cpu: "250m"      # 250 millicores (0.25 CPU)
+      limits:            # Maximum allowed resources
         memory: "256Mi"
         cpu: "500m"
-
-
-    
