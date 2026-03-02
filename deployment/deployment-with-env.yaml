@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: env-deployment
+  labels:
+    app: env-demo
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: env-demo
+  template:
+    metadata:
+      labels:
+        app: env-demo
+    spec:
+      containers:
+      - name: app
+        image: nginx:1.21.6
+        ports:
+        - containerPort: 80
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+        - name: APP_VERSION
+          value: "1.0.0"
+        - name: LOG_LEVEL
+          value: "info"
+        - name: DATABASE_HOST
+          value: "postgress.default.svc.cluster.local"
+        - name: MAX_CONNECTIONS
+          value: "100m"

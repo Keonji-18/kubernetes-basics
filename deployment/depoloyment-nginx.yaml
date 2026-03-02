@@ -1,0 +1,21 @@
+apiVersion: apps/v1           # API version for Deployment
+kind: Deployment              # Type of resource
+metadata:
+  name: nginx-deployment      # Name of the Deployment
+  labels:
+    app: nginx                # Labels for the Deployment itself
+spec:
+  replicas: 3                 # How many Pods you want
+  selector:                   # How to find Pods managed by this Deployment
+    matchLabels:
+      app: nginx              # Must match Pod template labels
+  template:                   # Pod template - blueprint for Pods
+    metadata:
+      labels:
+        app: nginx            # Labels applied to Pods(surname smjh le)
+    spec:                     # Pod specification
+      containers:
+      - name: nginx
+        image: nginx:1.21.6   # Specific version (not latest!)
+        ports:
+        - containerPort: 80
