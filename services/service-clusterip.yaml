@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service   # Service name (become dns name)
+  labels:
+    app: backend
+spec:
+  type: ClusterIP         # Default type (can omit this line)
+  selector:
+    app: backend          # Select Pod with this label
+  ports:
+  - port: 80              # Service port (what clients use)
+    targetPort: 5678      # Pod port (where container listens)
+    protocol: TCP
+    name: http
