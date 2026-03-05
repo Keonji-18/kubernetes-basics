@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: local-pv
+  labels:
+    type: local
+spec: 
+  capacity:
+    storage: 1Gi
+  accessModes:
+  - ReadWriteOnce           # Can be mounted as read-write by single node
+  persistentVolumeReclaimPolicy: Retain    # What to do when PVC is deleted
+  storageClassName: manual
+  hostPath:
+    path: /mnt/data       # Path on host (for local testing)

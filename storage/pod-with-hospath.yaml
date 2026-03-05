@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hostpath-pod
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ['sh', '-c', 'ls -la /host-data && sleep 3600' ]
+    volumeMounts:
+    - name: host-volume
+      mountPath: /host-data
+  volumes: 
+  - name: host-volume
+    hostPath:
+      path: /tmp
+      type: Directory
+
+  
